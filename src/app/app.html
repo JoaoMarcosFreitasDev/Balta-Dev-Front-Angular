@@ -1,10 +1,25 @@
+
 <h1>{{ title }}</h1>
 <button (click)="alterarTexto()">Alterar Texto</button>
 
 <ul>
+  <p *ngIf="todos.length==0"><small>Não existe nenhuma tarefa cadastrada</small></p>
   <li *ngFor = "let todo of todos">{{ todo.id }} - {{ todo.todo }}
     <button *ngIf="!todo.done" (click)="markAsDone(todo)">CONCLUIR</button> |
     <button *ngIf="todo.done" (click)="unmarkAsDone(todo)">REFAZER</button> |
     <button (click)="remove(todo)">REMOVER</button>
   </li>
 </ul>
+
+<form [formGroup]="formgroup">
+  <fieldset>
+    <label for="">Tarefa: </label>
+    <input type="text"
+    maxlength="60"
+    formControlName="title">
+    <small *ngIf="formgroup.get('title')?.invalid && !formgroup.get('title')?.pristine">
+      Este campo deve conter de 3 a 60 caracteres
+    </small>
+    <button [disabled]="formgroup.invalid" (click)="add()">Salvar</button>
+  </fieldset>
+</form>
