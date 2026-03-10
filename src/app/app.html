@@ -1,8 +1,8 @@
 
-<h1>{{ title }}</h1>
+<h1 class="title animated tada">{{ title }}</h1>
 <button (click)="alterarTexto()">Alterar Texto</button>
 
-<ul>
+<ul class="animated flipInX" *ngIf="mode=='list'">
   <p *ngIf="todos.length==0"><small>Não existe nenhuma tarefa cadastrada</small></p>
   <li *ngFor = "let todo of todos">{{ todo.id }} - {{ todo.todo }}
     <button *ngIf="!todo.done" (click)="markAsDone(todo)">CONCLUIR</button> |
@@ -11,15 +11,25 @@
   </li>
 </ul>
 
-<form [formGroup]="formgroup">
-  <fieldset>
-    <label for="">Tarefa: </label>
-    <input type="text"
-    maxlength="60"
-    formControlName="title">
-    <small *ngIf="formgroup.get('title')?.invalid && !formgroup.get('title')?.pristine">
-      Este campo deve conter de 3 a 60 caracteres
-    </small>
-    <button [disabled]="formgroup.invalid" (click)="add()">Salvar</button>
-  </fieldset>
-</form>
+<div id="modal" *ngIf="mode=='add'" class="animated flipInX">
+  <form [formGroup]="formgroup">
+    <fieldset>
+      <label for="">Tarefa: </label>
+      <input type="text" maxlength="60" formControlName="title">
+      <small *ngIf="formgroup.get('title')?.invalid && !formgroup.get('title')?.pristine">
+        Este campo deve conter de 3 a 60 caracteres
+      </small>
+      <button class="button" [disabled]="formgroup.invalid" (click)="add()">Salvar</button>
+    </fieldset>
+  </form>
+</div>
+
+<button class="add-button animated fadeInUp button" (click)="changeMode('add')" *ngIf="mode=='list'">
+  <i class="fas fa-plus-circle"></i>
+  NOVA TAREFA
+</button>
+
+<button class="add-button animated fadeInUp button" (click)="changeMode('list')" *ngIf="mode=='add'">
+  <i class="fas fa-times"></i>
+  CANCELAR
+</button>

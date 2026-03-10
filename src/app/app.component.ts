@@ -12,6 +12,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 })
 
 export class AppComponent {
+  public mode = 'list';
   public title = 'Todo List';
 
   public todos: Todo[] = [];
@@ -34,9 +35,7 @@ export class AppComponent {
         ])]
     })
 
-    this.todos.push(new Todo(1, 'Comprar pão', false));
-    this.todos.push(new Todo(2, 'Comprar leite', false));
-    this.todos.push(new Todo(3, 'Tomar café', true));
+    this.load();
   }
 
   alterarTexto(){
@@ -49,14 +48,17 @@ export class AppComponent {
     if(index !== -1){
       this.todos.splice(index, 1);
     }
+    this.save();
   }
 
   markAsDone(todo: Todo){
     todo.done = true;
+    this.save();
   }
 
   unmarkAsDone(todo: Todo){
     todo.done = false;
+    this.save();
   }
 
   add(){
@@ -64,11 +66,25 @@ export class AppComponent {
     const id = this.todos.length + 1;
     this.todos.push(new Todo(id, title, false));
     this.save();
+    this.clear();
+  }
+
+  clear(){
     this.formgroup.reset();
   }
 
   save(){
     const data = JSON.stringify(this.todos);
     localStorage.setItem('todo', data);
+    this.mode = 'list';
+  }
+
+  load(){
+    const dados = localStorage.getItem('todo');
+    this.todos = dados ? JSON.parse(dados) : [];
+  }
+
+  changeMode(mode: string){
+    this.mode = mode;
   }
 }
